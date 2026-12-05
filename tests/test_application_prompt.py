@@ -14,6 +14,7 @@ from app.main import (
     build_prompt,
     generate_testcases,
 )
+from app.retriever import RetrievedDocument
 from scripts.run_evaluation import load_dataset
 from scripts.run_prompt_experiment import build_experimental_prompt
 
@@ -44,6 +45,27 @@ class ApplicationPromptTests(unittest.TestCase):
         self.assertIn("- максимальное число кейсов: 3;", prompt)
         self.assertIn("- текст требования: Пользователь может сбросить пароль.", prompt)
         self.assertIn("</input_data>", prompt)
+
+    def test_user_prompt_includes_escaped_retrieved_context(self) -> None:
+        document = RetrievedDocument(
+            doc_id="CASE-001",
+            title="История пароля",
+            text="Проверить <ссылку> и & пароль",
+            source_type="reference_test_scenario",
+            source_reference="corpus.json#CASE-001",
+            score=1.0,
+        )
+
+        prompt = build_prompt(
+            "Новое требование о сбросе пароля.",
+            max_cases=3,
+            retrieved_documents=[document],
+        )
+
+        self.assertIn("<retrieved_context>", prompt)
+        self.assertIn('id="CASE-001"', prompt)
+        self.assertIn("Проверить &lt;ссылку&gt; и &amp; пароль", prompt)
+        self.assertIn("</retrieved_context>", prompt)
 
     def test_requirement_length_limit_includes_boundary(self) -> None:
         accepted = GenerateRequest(requirement="x" * 8000)
@@ -110,6 +132,8 @@ class ApplicationPromptTests(unittest.TestCase):
         client.beta.chat.completions.parse.return_value.choices = [
             Mock(message=Mock(parsed=TestCaseList(test_cases=[generated_case])))
         ]
+        retriever = Mock()
+        retriever.retrieve.return_value = []
         payload = GenerateRequest(
             requirement="Пользователь может сбросить пароль.",
             temperature=0.2,
@@ -118,6 +142,7 @@ class ApplicationPromptTests(unittest.TestCase):
 
         with (
             patch("app.main.get_llm_client", return_value=client),
+            patch("app.main.get_retriever", return_value=retriever),
             patch.dict(os.environ, {"LLM_MODEL": "test-model"}),
         ):
             response = generate_testcases(payload)
@@ -141,6 +166,49 @@ class ApplicationPromptTests(unittest.TestCase):
             ],
         )
         self.assertIs(call.kwargs["response_format"], TestCaseList)
+        retriever.retrieve.assert_called_once_with(payload.requirement, top_k=5)
+
+    def test_endpoint_passes_retrieved_documents_to_generator_prompt(self) -> None:
+        generated_case = TestCase(
+            title="Сброс пароля",
+            preconditions="Пользователь зарегистрирован.",
+            steps=["Запросить сброс пароля."],
+            expected_result="Пользователь получает ссылку.",
+            priority="средний",
+        )
+        document = RetrievedDocument(
+            doc_id="CASE-QA-001-valid_reset",
+            title="Сброс пароля",
+            text="Ссылка на сброс пароля используется один раз.",
+            source_type="reference_test_scenario",
+            source_reference="evaluation/data/test_requirements.json#QA-001",
+            score=1.0,
+        )
+        client = Mock()
+        client.beta.chat.completions.parse.return_value.choices = [
+            Mock(message=Mock(parsed=TestCaseList(test_cases=[generated_case])))
+        ]
+        retriever = Mock()
+        retriever.retrieve.return_value = [document]
+        payload = GenerateRequest(
+            requirement="Пользователь может сбросить пароль.",
+            temperature=0.2,
+            max_cases=3,
+        )
+
+        with (
+            patch("app.main.get_llm_client", return_value=client),
+            patch("app.main.get_retriever", return_value=retriever),
+            patch.dict(os.environ, {"LLM_MODEL": "test-model"}),
+        ):
+            generate_testcases(payload)
+
+        user_message = client.beta.chat.completions.parse.call_args.kwargs[
+            "messages"
+        ][1]["content"]
+        self.assertIn("<retrieved_context>", user_message)
+        self.assertIn(document.doc_id, user_message)
+        self.assertIn(document.text, user_message)
 
 
 if __name__ == "__main__":

@@ -3,3 +3,4 @@ uvicorn[standard]>=0.29
 openai>=1.50
 pydantic>=2.6
 pandas>=2.2
+rank-bm25>=0.2.2,<0.3
