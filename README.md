@@ -104,6 +104,7 @@ python -m scripts.run_evaluation \
 - [Прототип Schema-Guided Reasoning](docs/sgr-prototype.md)
 - [Модель угроз и защита от атак](docs/attack-protection.md)
 - [Введение в RAG](docs/rag-introduction.md)
+- [Дизайн оценки качества ретривера](docs/retriever-evaluation-design.md)
 - [Декомпозиция AI-системы для оценки](docs/dekompozitsiya-ai-sistemy.md)
 - [Критерии оценки AI-системы](docs/kriterii-otsenki-ai-sistemy.md)
 - [Подходы к оценке критериев](docs/podhody-k-otsenke.md)
