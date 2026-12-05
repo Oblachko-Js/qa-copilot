@@ -51,7 +51,7 @@ class ApplicationPromptTests(unittest.TestCase):
             doc_id="CASE-001",
             title="История пароля",
             text="Проверить <ссылку> и & пароль",
-            source_type="reference_test_scenario",
+            source_type="test_case",
             source_reference="corpus.json#CASE-001",
             score=1.0,
         )
@@ -180,7 +180,7 @@ class ApplicationPromptTests(unittest.TestCase):
             doc_id="CASE-QA-001-valid_reset",
             title="Сброс пароля",
             text="Ссылка на сброс пароля используется один раз.",
-            source_type="reference_test_scenario",
+            source_type="test_case",
             source_reference="evaluation/data/test_requirements.json#QA-001",
             score=1.0,
         )

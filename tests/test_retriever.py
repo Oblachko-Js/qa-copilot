@@ -1,6 +1,7 @@
 import unittest
 
 from app.retriever import BM25Retriever, RetrievalDocument
+from scripts.build_rag_corpus import build_corpus
 
 
 class BM25RetrieverTests(unittest.TestCase):
@@ -11,14 +12,14 @@ class BM25RetrieverTests(unittest.TestCase):
                     doc_id="CASE-PASSWORD",
                     title="Сброс пароля",
                     text="сброс пароля по одноразовой ссылке из письма",
-                    source_type="reference_test_scenario",
+                    source_type="test_case",
                     source_reference="synthetic#password",
                 ),
                 RetrievalDocument(
                     doc_id="CASE-UPLOAD",
                     title="Загрузка файла",
                     text="загрузка файла PDF с ограничением размера",
-                    source_type="reference_test_scenario",
+                    source_type="test_case",
                     source_reference="synthetic#upload",
                 ),
             ]
@@ -46,16 +47,25 @@ class BM25RetrieverTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "не меньше 1"):
             self.retriever.retrieve("сброс пароля", top_k=0)
 
-    def test_evaluation_dataset_builds_53_reference_documents(self) -> None:
-        retriever = BM25Retriever.from_evaluation_dataset()
+    def test_versioned_corpus_loads_all_source_types(self) -> None:
+        retriever = BM25Retriever.from_json_file()
 
-        self.assertEqual(len(retriever.documents), 53)
-        self.assertTrue(
-            all(
-                document.source_type == "reference_test_scenario"
-                for document in retriever.documents
-            )
+        self.assertEqual(len(retriever.documents), 65)
+        self.assertEqual(
+            {document.source_type for document in retriever.documents},
+            {"test_case", "bug", "documentation"},
         )
+
+    def test_corpus_builder_matches_the_committed_corpus_snapshot(self) -> None:
+        expected = [
+            document.model_dump(mode="json")
+            for document in BM25Retriever.from_json_file().documents
+        ]
+        generated = [
+            document.model_dump(mode="json") for document in build_corpus()
+        ]
+
+        self.assertEqual(generated, expected)
 
 
 if __name__ == "__main__":

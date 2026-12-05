@@ -1,0 +1,849 @@
+{
+  "metadata": {
+    "created_at_utc": "2026-12-05T11:46:31.584152+00:00",
+    "algorithm": "BM25Plus",
+    "k": 5,
+    "seed": null,
+    "seed_note": "Случайность в BM25Plus не используется.",
+    "python_version": "3.13.7",
+    "rank_bm25_version": "0.2.2",
+    "tokenizer": "Unicode word tokens; casefold; ё -> е; no stemming",
+    "corpus_path": "evaluation/data/rag-corpus.json",
+    "corpus_sha256": "e662b335395411cdcdd990ebd1803ad572326a3c7ece4a3d9085e5d66151d5fb",
+    "corpus_document_count": 65,
+    "corpus_source_counts": {
+      "bug": 6,
+      "documentation": 6,
+      "test_case": 53
+    },
+    "queries_path": "evaluation/data/rag-evaluation-queries.json",
+    "queries_sha256": "ab9b48ad455a55cbd62c9a1e00595d44b91bfca4b2e751b31733c12872829242",
+    "query_count": 18,
+    "implementation_sha256": {
+      "app/retriever.py": "f5f33571092c0b435b83895fbb58e215886647fd10c3e811c187002627b46d67",
+      "scripts/build_rag_corpus.py": "cc2779e4371f0ebd1a4fe7d4200e8b961753d6a00f734719ddf08df1c4db9fa5",
+      "scripts/evaluate_retriever.py": "f6d6e4449fb5765b907a1436ebeaa11ae1d46e54d80302811fc94567ceea7045"
+    }
+  },
+  "summary": {
+    "macro_average": {
+      "precision_at_k": 0.3222,
+      "recall_at_k": 0.7741,
+      "reciprocal_rank_at_k": 0.4583
+    },
+    "by_scenario_type": {
+      "bug_history": {
+        "query_count": 6,
+        "precision_at_k": 0.1667,
+        "recall_at_k": 0.8333,
+        "reciprocal_rank_at_k": 0.5
+      },
+      "documentation_lookup": {
+        "query_count": 6,
+        "precision_at_k": 0.1333,
+        "recall_at_k": 0.6667,
+        "reciprocal_rank_at_k": 0.3611
+      },
+      "similar_test_cases": {
+        "query_count": 6,
+        "precision_at_k": 0.6667,
+        "recall_at_k": 0.8222,
+        "reciprocal_rank_at_k": 0.5139
+      }
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "RET-001",
+      "scenario_type": "similar_test_cases",
+      "query": "Найти похожие тест-кейсы для восстановления пароля по email: срок жизни ссылки и запрет её повторного использования.",
+      "relevant_document_ids": [
+        "CASE-QA-001-expired_link",
+        "CASE-QA-001-valid_reset",
+        "CASE-QA-001-one_time_link"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "CASE-QA-001-valid_request",
+          "source_type": "test_case",
+          "score": 37.878033
+        },
+        {
+          "rank": 2,
+          "doc_id": "DOC-001",
+          "source_type": "documentation",
+          "score": 37.439561
+        },
+        {
+          "rank": 3,
+          "doc_id": "BUG-001",
+          "source_type": "bug",
+          "score": 37.369124
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-001-one_time_link",
+          "source_type": "test_case",
+          "score": 35.46048
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-001-valid_reset",
+          "source_type": "test_case",
+          "score": 30.871119
+        }
+      ],
+      "precision_at_k": 0.4,
+      "recall_at_k": 0.6666666666666666,
+      "reciprocal_rank_at_k": 0.25
+    },
+    {
+      "query_id": "RET-002",
+      "scenario_type": "similar_test_cases",
+      "query": "Нужны старые проверки регистрации: уникальный адрес электронной почты, пароль не короче 12 символов и подтверждение аккаунта.",
+      "relevant_document_ids": [
+        "CASE-QA-002-valid_registration",
+        "CASE-QA-002-duplicate_email",
+        "CASE-QA-002-short_password",
+        "CASE-QA-002-email_confirmation",
+        "CASE-QA-002-unconfirmed_account"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "CASE-QA-002-short_password",
+          "source_type": "test_case",
+          "score": 40.521871
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-002-valid_registration",
+          "source_type": "test_case",
+          "score": 36.08199
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-002-unconfirmed_account",
+          "source_type": "test_case",
+          "score": 34.07647
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-002-duplicate_email",
+          "source_type": "test_case",
+          "score": 33.443553
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-002-email_confirmation",
+          "source_type": "test_case",
+          "score": 33.443553
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 1.0
+    },
+    {
+      "query_id": "RET-003",
+      "scenario_type": "similar_test_cases",
+      "query": "Найди кейсы для проверки бесплатной доставки от 5000 рублей включительно и платной доставки ниже порога.",
+      "relevant_document_ids": [
+        "CASE-QA-004-below_threshold",
+        "CASE-QA-004-at_threshold",
+        "CASE-QA-004-above_threshold"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "DOC-002",
+          "source_type": "documentation",
+          "score": 45.830035
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-004-total_calculation",
+          "source_type": "test_case",
+          "score": 43.610782
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-004-below_threshold",
+          "source_type": "test_case",
+          "score": 42.832258
+        },
+        {
+          "rank": 4,
+          "doc_id": "BUG-002",
+          "source_type": "bug",
+          "score": 41.325916
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-004-at_threshold",
+          "source_type": "test_case",
+          "score": 40.805814
+        }
+      ],
+      "precision_at_k": 0.4,
+      "recall_at_k": 0.6666666666666666,
+      "reciprocal_rank_at_k": 0.3333333333333333
+    },
+    {
+      "query_id": "RET-004",
+      "scenario_type": "similar_test_cases",
+      "query": "Какие тест-кейсы проверяют допустимые форматы PDF, PNG и максимальную границу файла 10 МБ?",
+      "relevant_document_ids": [
+        "CASE-QA-005-pdf_upload",
+        "CASE-QA-005-png_upload",
+        "CASE-QA-005-size_limit",
+        "CASE-QA-005-oversized_file",
+        "CASE-QA-005-unsupported_format"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "DOC-003",
+          "source_type": "documentation",
+          "score": 43.819602
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-005-png_upload",
+          "source_type": "test_case",
+          "score": 34.220496
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-005-pdf_upload",
+          "source_type": "test_case",
+          "score": 34.117924
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-005-unsupported_format",
+          "source_type": "test_case",
+          "score": 34.103425
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-005-oversized_file",
+          "source_type": "test_case",
+          "score": 33.074472
+        }
+      ],
+      "precision_at_k": 0.8,
+      "recall_at_k": 0.8,
+      "reciprocal_rank_at_k": 0.5
+    },
+    {
+      "query_id": "RET-005",
+      "scenario_type": "similar_test_cases",
+      "query": "Ищу сценарии контроля ролей: просмотрщик читает комментарии, автор меняет только собственные, рецензент может добавлять.",
+      "relevant_document_ids": [
+        "CASE-QA-008-author_add",
+        "CASE-QA-008-reviewer_add",
+        "CASE-QA-008-viewer_read_only",
+        "CASE-QA-008-own_comment",
+        "CASE-QA-008-other_comment"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "DOC-005",
+          "source_type": "documentation",
+          "score": 58.46137
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-008-reviewer_add",
+          "source_type": "test_case",
+          "score": 49.573038
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-008-author_add",
+          "source_type": "test_case",
+          "score": 48.885007
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-008-own_comment",
+          "source_type": "test_case",
+          "score": 47.66463
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-008-viewer_read_only",
+          "source_type": "test_case",
+          "score": 47.422036
+        }
+      ],
+      "precision_at_k": 0.8,
+      "recall_at_k": 0.8,
+      "reciprocal_rank_at_k": 0.5
+    },
+    {
+      "query_id": "RET-006",
+      "scenario_type": "similar_test_cases",
+      "query": "Нужны похожие проверки идемпотентной оплаты тем же ключом: повторное списание, дубли заказа и отказ платежа.",
+      "relevant_document_ids": [
+        "CASE-QA-011-single_payment",
+        "CASE-QA-011-duplicate_request",
+        "CASE-QA-011-declined_payment"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "BUG-006",
+          "source_type": "bug",
+          "score": 43.695489
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-011-duplicate_request",
+          "source_type": "test_case",
+          "score": 39.706958
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-011-declined_payment",
+          "source_type": "test_case",
+          "score": 35.006758
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-011-single_payment",
+          "source_type": "test_case",
+          "score": 34.41811
+        },
+        {
+          "rank": 5,
+          "doc_id": "DOC-006",
+          "source_type": "documentation",
+          "score": 33.054075
+        }
+      ],
+      "precision_at_k": 0.6,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 0.5
+    },
+    {
+      "query_id": "RET-007",
+      "scenario_type": "bug_history",
+      "query": "Найти баг с повторным применением ссылки восстановления пароля после того, как пользователь уже задал новый пароль.",
+      "relevant_document_ids": [
+        "BUG-001"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "BUG-001",
+          "source_type": "bug",
+          "score": 46.006863
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-001-one_time_link",
+          "source_type": "test_case",
+          "score": 37.583579
+        },
+        {
+          "rank": 3,
+          "doc_id": "DOC-001",
+          "source_type": "documentation",
+          "score": 37.467549
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-001-valid_reset",
+          "source_type": "test_case",
+          "score": 35.004015
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-001-expired_link",
+          "source_type": "test_case",
+          "score": 34.195339
+        }
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 1.0
+    },
+    {
+      "query_id": "RET-008",
+      "scenario_type": "bug_history",
+      "query": "Ищу дефект расчёта доставки: при корзине ровно 5000 рублей неожиданно начисляется стоимость 300 рублей.",
+      "relevant_document_ids": [
+        "BUG-002"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "CASE-QA-004-at_threshold",
+          "source_type": "test_case",
+          "score": 44.253438
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-004-below_threshold",
+          "source_type": "test_case",
+          "score": 42.710682
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-004-total_calculation",
+          "source_type": "test_case",
+          "score": 41.249228
+        },
+        {
+          "rank": 4,
+          "doc_id": "BUG-002",
+          "source_type": "bug",
+          "score": 41.136365
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-004-above_threshold",
+          "source_type": "test_case",
+          "score": 40.431503
+        }
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 0.25
+    },
+    {
+      "query_id": "RET-009",
+      "scenario_type": "bug_history",
+      "query": "Найди ошибку загрузчика, который не принимает разрешённый PDF размером точно 10 мегабайт.",
+      "relevant_document_ids": [
+        "BUG-003"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "CASE-QA-005-pdf_upload",
+          "source_type": "test_case",
+          "score": 24.493643
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-005-png_upload",
+          "source_type": "test_case",
+          "score": 23.000654
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-005-size_limit",
+          "source_type": "test_case",
+          "score": 22.899922
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-005-oversized_file",
+          "source_type": "test_case",
+          "score": 21.643041
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-005-unsupported_format",
+          "source_type": "test_case",
+          "score": 21.598208
+        }
+      ],
+      "precision_at_k": 0.0,
+      "recall_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0
+    },
+    {
+      "query_id": "RET-010",
+      "scenario_type": "bug_history",
+      "query": "Ищу проблему блокировки аккаунта: система ждёт шестой неверный пароль, хотя лимит равен пяти.",
+      "relevant_document_ids": [
+        "BUG-004"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "DOC-004",
+          "source_type": "documentation",
+          "score": 35.708878
+        },
+        {
+          "rank": 2,
+          "doc_id": "BUG-004",
+          "source_type": "bug",
+          "score": 31.400366
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-006-blocked_login",
+          "source_type": "test_case",
+          "score": 30.858308
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-006-fifth_failure",
+          "source_type": "test_case",
+          "score": 29.16431
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-006-unlock_after_period",
+          "source_type": "test_case",
+          "score": 28.905799
+        }
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 0.5
+    },
+    {
+      "query_id": "RET-011",
+      "scenario_type": "bug_history",
+      "query": "Найти баг прав доступа, когда пользователь только для чтения удаляет чужой комментарий через API.",
+      "relevant_document_ids": [
+        "BUG-005"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "BUG-005",
+          "source_type": "bug",
+          "score": 56.307588
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-001-valid_request",
+          "source_type": "test_case",
+          "score": 37.981369
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-008-author_add",
+          "source_type": "test_case",
+          "score": 34.724247
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-008-reviewer_add",
+          "source_type": "test_case",
+          "score": 34.724247
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-008-own_comment",
+          "source_type": "test_case",
+          "score": 34.427047
+        }
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 1.0
+    },
+    {
+      "query_id": "RET-012",
+      "scenario_type": "bug_history",
+      "query": "Ищу ошибку параллельной обработки двух запросов с одним idempotency key, которая приводит к повторному списанию.",
+      "relevant_document_ids": [
+        "BUG-006"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "CASE-QA-011-single_payment",
+          "source_type": "test_case",
+          "score": 27.294539
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-006-fifth_failure",
+          "source_type": "test_case",
+          "score": 22.339954
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-004-below_threshold",
+          "source_type": "test_case",
+          "score": 16.548917
+        },
+        {
+          "rank": 4,
+          "doc_id": "BUG-006",
+          "source_type": "bug",
+          "score": 14.644235
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-011-duplicate_request",
+          "source_type": "test_case",
+          "score": 14.59972
+        }
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 0.25
+    },
+    {
+      "query_id": "RET-013",
+      "scenario_type": "documentation_lookup",
+      "query": "В документации нужно подтвердить, сколько действует письмо для сброса пароля и разрешено ли использовать ссылку повторно.",
+      "relevant_document_ids": [
+        "DOC-001"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "BUG-001",
+          "source_type": "bug",
+          "score": 43.359892
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-001-valid_request",
+          "source_type": "test_case",
+          "score": 43.134191
+        },
+        {
+          "rank": 3,
+          "doc_id": "DOC-001",
+          "source_type": "documentation",
+          "score": 42.977267
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-001-one_time_link",
+          "source_type": "test_case",
+          "score": 31.897492
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-007-duplicate_booking",
+          "source_type": "test_case",
+          "score": 31.631497
+        }
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 0.3333333333333333
+    },
+    {
+      "query_id": "RET-014",
+      "scenario_type": "documentation_lookup",
+      "query": "Найти правило API о бесплатной доставке при сумме товаров на пороге 5000 рублей и тарифе ниже него.",
+      "relevant_document_ids": [
+        "DOC-002"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "DOC-002",
+          "source_type": "documentation",
+          "score": 51.766719
+        },
+        {
+          "rank": 2,
+          "doc_id": "BUG-002",
+          "source_type": "bug",
+          "score": 50.987844
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-004-below_threshold",
+          "source_type": "test_case",
+          "score": 48.289555
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-004-at_threshold",
+          "source_type": "test_case",
+          "score": 47.62854
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-004-above_threshold",
+          "source_type": "test_case",
+          "score": 47.62854
+        }
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 1.0
+    },
+    {
+      "query_id": "RET-015",
+      "scenario_type": "documentation_lookup",
+      "query": "Найди спецификацию формы: какие типы вложений разрешены, что происходит с PDF больше 10 МБ и принимается ли ровно 10 МБ.",
+      "relevant_document_ids": [
+        "DOC-003"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "CASE-QA-005-size_limit",
+          "source_type": "test_case",
+          "score": 50.134447
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-005-pdf_upload",
+          "source_type": "test_case",
+          "score": 47.484071
+        },
+        {
+          "rank": 3,
+          "doc_id": "BUG-003",
+          "source_type": "bug",
+          "score": 46.470216
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-005-png_upload",
+          "source_type": "test_case",
+          "score": 45.991082
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-005-oversized_file",
+          "source_type": "test_case",
+          "score": 43.980165
+        }
+      ],
+      "precision_at_k": 0.0,
+      "recall_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0
+    },
+    {
+      "query_id": "RET-016",
+      "scenario_type": "documentation_lookup",
+      "query": "Нужно подтверждение политики блокировки после неправильных попыток авторизации и длительности запрета на вход.",
+      "relevant_document_ids": [
+        "DOC-004"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "CASE-QA-006-blocked_login",
+          "source_type": "test_case",
+          "score": 24.887942
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-006-four_failures",
+          "source_type": "test_case",
+          "score": 23.140442
+        },
+        {
+          "rank": 3,
+          "doc_id": "DOC-004",
+          "source_type": "documentation",
+          "score": 23.033631
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-006-unlock_after_period",
+          "source_type": "test_case",
+          "score": 21.780048
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-006-fifth_failure",
+          "source_type": "test_case",
+          "score": 21.499946
+        }
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 0.3333333333333333
+    },
+    {
+      "query_id": "RET-017",
+      "scenario_type": "documentation_lookup",
+      "query": "Найди матрицу полномочий автора, рецензента и read-only пользователя для чтения, добавления и удаления комментариев.",
+      "relevant_document_ids": [
+        "DOC-005"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "BUG-005",
+          "source_type": "bug",
+          "score": 49.481948
+        },
+        {
+          "rank": 2,
+          "doc_id": "CASE-QA-008-other_comment",
+          "source_type": "test_case",
+          "score": 35.351265
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-001-valid_request",
+          "source_type": "test_case",
+          "score": 35.012768
+        },
+        {
+          "rank": 4,
+          "doc_id": "CASE-QA-008-own_comment",
+          "source_type": "test_case",
+          "score": 30.216068
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-005-unsupported_format",
+          "source_type": "test_case",
+          "score": 30.164932
+        }
+      ],
+      "precision_at_k": 0.0,
+      "recall_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0
+    },
+    {
+      "query_id": "RET-018",
+      "scenario_type": "documentation_lookup",
+      "query": "Найти контракт платёжного API: повтор с тем же ключом не должен создать вторую транзакцию, отклонённая оплата не создаёт заказ.",
+      "relevant_document_ids": [
+        "DOC-006"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "doc_id": "CASE-QA-011-duplicate_request",
+          "source_type": "test_case",
+          "score": 54.510614
+        },
+        {
+          "rank": 2,
+          "doc_id": "DOC-006",
+          "source_type": "documentation",
+          "score": 54.291515
+        },
+        {
+          "rank": 3,
+          "doc_id": "CASE-QA-011-declined_payment",
+          "source_type": "test_case",
+          "score": 47.154537
+        },
+        {
+          "rank": 4,
+          "doc_id": "BUG-006",
+          "source_type": "bug",
+          "score": 44.036843
+        },
+        {
+          "rank": 5,
+          "doc_id": "CASE-QA-011-single_payment",
+          "source_type": "test_case",
+          "score": 43.898793
+        }
+      ],
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 0.5
+    }
+  ]
+}

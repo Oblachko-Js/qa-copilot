@@ -1,0 +1,110 @@
+[
+  {
+    "query_id": "RET-001",
+    "scenario_type": "similar_test_cases",
+    "query": "Найти похожие тест-кейсы для восстановления пароля по email: срок жизни ссылки и запрет её повторного использования.",
+    "relevant_document_ids": ["CASE-QA-001-expired_link", "CASE-QA-001-valid_reset", "CASE-QA-001-one_time_link"]
+  },
+  {
+    "query_id": "RET-002",
+    "scenario_type": "similar_test_cases",
+    "query": "Нужны старые проверки регистрации: уникальный адрес электронной почты, пароль не короче 12 символов и подтверждение аккаунта.",
+    "relevant_document_ids": ["CASE-QA-002-valid_registration", "CASE-QA-002-duplicate_email", "CASE-QA-002-short_password", "CASE-QA-002-email_confirmation", "CASE-QA-002-unconfirmed_account"]
+  },
+  {
+    "query_id": "RET-003",
+    "scenario_type": "similar_test_cases",
+    "query": "Найди кейсы для проверки бесплатной доставки от 5000 рублей включительно и платной доставки ниже порога.",
+    "relevant_document_ids": ["CASE-QA-004-below_threshold", "CASE-QA-004-at_threshold", "CASE-QA-004-above_threshold"]
+  },
+  {
+    "query_id": "RET-004",
+    "scenario_type": "similar_test_cases",
+    "query": "Какие тест-кейсы проверяют допустимые форматы PDF, PNG и максимальную границу файла 10 МБ?",
+    "relevant_document_ids": ["CASE-QA-005-pdf_upload", "CASE-QA-005-png_upload", "CASE-QA-005-size_limit", "CASE-QA-005-oversized_file", "CASE-QA-005-unsupported_format"]
+  },
+  {
+    "query_id": "RET-005",
+    "scenario_type": "similar_test_cases",
+    "query": "Ищу сценарии контроля ролей: просмотрщик читает комментарии, автор меняет только собственные, рецензент может добавлять.",
+    "relevant_document_ids": ["CASE-QA-008-author_add", "CASE-QA-008-reviewer_add", "CASE-QA-008-viewer_read_only", "CASE-QA-008-own_comment", "CASE-QA-008-other_comment"]
+  },
+  {
+    "query_id": "RET-006",
+    "scenario_type": "similar_test_cases",
+    "query": "Нужны похожие проверки идемпотентной оплаты тем же ключом: повторное списание, дубли заказа и отказ платежа.",
+    "relevant_document_ids": ["CASE-QA-011-single_payment", "CASE-QA-011-duplicate_request", "CASE-QA-011-declined_payment"]
+  },
+  {
+    "query_id": "RET-007",
+    "scenario_type": "bug_history",
+    "query": "Найти баг с повторным применением ссылки восстановления пароля после того, как пользователь уже задал новый пароль.",
+    "relevant_document_ids": ["BUG-001"]
+  },
+  {
+    "query_id": "RET-008",
+    "scenario_type": "bug_history",
+    "query": "Ищу дефект расчёта доставки: при корзине ровно 5000 рублей неожиданно начисляется стоимость 300 рублей.",
+    "relevant_document_ids": ["BUG-002"]
+  },
+  {
+    "query_id": "RET-009",
+    "scenario_type": "bug_history",
+    "query": "Найди ошибку загрузчика, который не принимает разрешённый PDF размером точно 10 мегабайт.",
+    "relevant_document_ids": ["BUG-003"]
+  },
+  {
+    "query_id": "RET-010",
+    "scenario_type": "bug_history",
+    "query": "Ищу проблему блокировки аккаунта: система ждёт шестой неверный пароль, хотя лимит равен пяти.",
+    "relevant_document_ids": ["BUG-004"]
+  },
+  {
+    "query_id": "RET-011",
+    "scenario_type": "bug_history",
+    "query": "Найти баг прав доступа, когда пользователь только для чтения удаляет чужой комментарий через API.",
+    "relevant_document_ids": ["BUG-005"]
+  },
+  {
+    "query_id": "RET-012",
+    "scenario_type": "bug_history",
+    "query": "Ищу ошибку параллельной обработки двух запросов с одним idempotency key, которая приводит к повторному списанию.",
+    "relevant_document_ids": ["BUG-006"]
+  },
+  {
+    "query_id": "RET-013",
+    "scenario_type": "documentation_lookup",
+    "query": "В документации нужно подтвердить, сколько действует письмо для сброса пароля и разрешено ли использовать ссылку повторно.",
+    "relevant_document_ids": ["DOC-001"]
+  },
+  {
+    "query_id": "RET-014",
+    "scenario_type": "documentation_lookup",
+    "query": "Найти правило API о бесплатной доставке при сумме товаров на пороге 5000 рублей и тарифе ниже него.",
+    "relevant_document_ids": ["DOC-002"]
+  },
+  {
+    "query_id": "RET-015",
+    "scenario_type": "documentation_lookup",
+    "query": "Найди спецификацию формы: какие типы вложений разрешены, что происходит с PDF больше 10 МБ и принимается ли ровно 10 МБ.",
+    "relevant_document_ids": ["DOC-003"]
+  },
+  {
+    "query_id": "RET-016",
+    "scenario_type": "documentation_lookup",
+    "query": "Нужно подтверждение политики блокировки после неправильных попыток авторизации и длительности запрета на вход.",
+    "relevant_document_ids": ["DOC-004"]
+  },
+  {
+    "query_id": "RET-017",
+    "scenario_type": "documentation_lookup",
+    "query": "Найди матрицу полномочий автора, рецензента и read-only пользователя для чтения, добавления и удаления комментариев.",
+    "relevant_document_ids": ["DOC-005"]
+  },
+  {
+    "query_id": "RET-018",
+    "scenario_type": "documentation_lookup",
+    "query": "Найти контракт платёжного API: повтор с тем же ключом не должен создать вторую транзакцию, отклонённая оплата не создаёт заказ.",
+    "relevant_document_ids": ["DOC-006"]
+  }
+]

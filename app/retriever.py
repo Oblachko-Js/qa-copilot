@@ -4,13 +4,14 @@ import json
 import re
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from rank_bm25 import BM25Plus
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CORPUS = PROJECT_ROOT / "evaluation" / "data" / "test_requirements.json"
+DEFAULT_CORPUS = PROJECT_ROOT / "evaluation" / "data" / "rag-corpus.json"
 TOKEN_PATTERN = re.compile(r"[^\W_]+", re.UNICODE)
 
 
@@ -20,7 +21,7 @@ class RetrievalDocument(BaseModel):
     doc_id: str = Field(min_length=1)
     title: str = Field(min_length=1)
     text: str = Field(min_length=1)
-    source_type: str = Field(min_length=1)
+    source_type: Literal["test_case", "bug", "documentation"]
     source_reference: str = Field(min_length=1)
 
 
@@ -34,7 +35,10 @@ class BM25Retriever:
             raise ValueError("Корпус для BM25 не должен быть пустым.")
 
         self.documents = documents
-        tokenized_documents = [self.tokenize(document.text) for document in documents]
+        tokenized_documents = [
+            self.tokenize(f"{document.title}\n{document.text}")
+            for document in documents
+        ]
         self._bm25 = BM25Plus(tokenized_documents)
 
     @staticmethod
@@ -43,7 +47,7 @@ class BM25Retriever:
         return TOKEN_PATTERN.findall(normalized)
 
     @classmethod
-    def from_evaluation_dataset(
+    def from_json_file(
         cls,
         path: Path = DEFAULT_CORPUS,
     ) -> BM25Retriever:
@@ -52,33 +56,14 @@ class BM25Retriever:
         except (OSError, json.JSONDecodeError) as exc:
             raise RuntimeError(f"Не удалось загрузить корпус {path}: {exc}") from exc
 
-        if not isinstance(raw_data, list):
-            raise ValueError("Корпус должен быть JSON-массивом требований.")
-
-        documents: list[RetrievalDocument] = []
         try:
-            for requirement in raw_data:
-                requirement_id = requirement["id"]
-                requirement_text = requirement["requirement"]
-                scenarios = requirement["reference_scenarios"]
-                for scenario in scenarios:
-                    scenario_id = scenario["id"]
-                    description = scenario["description"]
-                    documents.append(
-                        RetrievalDocument(
-                            doc_id=f"CASE-{requirement_id}-{scenario_id}",
-                            title=f"{requirement_id}: {scenario_id}",
-                            text=f"{requirement_text}\n{description}",
-                            source_type="reference_test_scenario",
-                            source_reference=(
-                                "evaluation/data/test_requirements.json"
-                                f"#{requirement_id}-{scenario_id}"
-                            ),
-                        )
-                    )
-        except (KeyError, TypeError, ValidationError) as exc:
+            documents = TypeAdapter(list[RetrievalDocument]).validate_python(raw_data)
+        except ValidationError as exc:
             raise ValueError(f"Некорректная запись в корпусе {path}: {exc}") from exc
 
+        document_ids = [document.doc_id for document in documents]
+        if len(document_ids) != len(set(document_ids)):
+            raise ValueError(f"В корпусе {path} обнаружены повторяющиеся doc_id.")
         return cls(documents)
 
     def retrieve(self, query: str, top_k: int = 5) -> list[RetrievedDocument]:
@@ -115,4 +100,4 @@ class BM25Retriever:
 
 @lru_cache(maxsize=1)
 def get_retriever() -> BM25Retriever:
-    return BM25Retriever.from_evaluation_dataset()
+    return BM25Retriever.from_json_file()
