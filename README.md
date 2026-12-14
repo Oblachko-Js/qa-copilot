@@ -109,6 +109,7 @@ python -m scripts.run_evaluation \
 - [Дизайн оценки качества ретривера](docs/retriever-evaluation-design.md)
 - [Выбор инструментов для QA-агента](docs/agent-tools-selection.md)
 - [Дизайн оценки качества QA-агента](docs/agent-evaluation-design.md)
+- [Реализация оценки качества QA-агента](evaluation/results/agent-evaluation.json)
 - [Декомпозиция AI-системы для оценки](docs/dekompozitsiya-ai-sistemy.md)
 - [Критерии оценки AI-системы](docs/kriterii-otsenki-ai-sistemy.md)
 - [Подходы к оценке критериев](docs/podhody-k-otsenke.md)

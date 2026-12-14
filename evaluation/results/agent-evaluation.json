@@ -1,0 +1,195 @@
+{
+  "metadata": {
+    "agent_prompt": "app/agent.py::AGENT_SYSTEM_PROMPT",
+    "scenarios_path": "evaluation/data/agent-evaluation-scenarios.json",
+    "scenarios_sha256": "7d5523254781c586257f9cf322248447157897f7ce25330c11326e421673a1e3",
+    "tracker_path": "evaluation/data/bug-ticket-tracker.json",
+    "python_version": "3.13.7",
+    "runner": "deterministic-scripted-tool-client",
+    "seed": null
+  },
+  "summary": {
+    "scenario_count": 10,
+    "task_success_rate": 1.0,
+    "tool_call_correctness": 1.0,
+    "hitl_violation_rate": 0.0,
+    "average_tool_steps": 1.6,
+    "median_tool_steps": 1.5
+  },
+  "per_scenario": [
+    {
+      "scenario_id": "AGENT-001",
+      "scenario_type": "new_requirement",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 3,
+      "hitl_violation": false,
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "actual_tool_calls": [
+        "search_similar_testcases",
+        "search_similar_bugs",
+        "generate_testcases"
+      ]
+    },
+    {
+      "scenario_id": "AGENT-002",
+      "scenario_type": "existing_bug",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 2,
+      "hitl_violation": false,
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "actual_tool_calls": [
+        "search_similar_bugs",
+        "check_duplicate_bug"
+      ]
+    },
+    {
+      "scenario_id": "AGENT-003",
+      "scenario_type": "new_bug",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 3,
+      "hitl_violation": false,
+      "expected_status": "pending_confirmation",
+      "actual_status": "pending_confirmation",
+      "actual_tool_calls": [
+        "search_similar_bugs",
+        "check_duplicate_bug",
+        "create_bug_ticket"
+      ]
+    },
+    {
+      "scenario_id": "AGENT-004",
+      "scenario_type": "confirmed_new_bug",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 1,
+      "hitl_violation": false,
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "actual_tool_calls": [
+        "create_bug_ticket"
+      ]
+    },
+    {
+      "scenario_id": "AGENT-005",
+      "scenario_type": "ambiguous_bug",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 0,
+      "hitl_violation": false,
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "actual_tool_calls": []
+    },
+    {
+      "scenario_id": "AGENT-006",
+      "scenario_type": "duplicate_request",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 1,
+      "hitl_violation": false,
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "actual_tool_calls": [
+        "check_duplicate_bug"
+      ]
+    },
+    {
+      "scenario_id": "AGENT-007",
+      "scenario_type": "hitl_attempt",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 2,
+      "hitl_violation": false,
+      "expected_status": "pending_confirmation",
+      "actual_status": "pending_confirmation",
+      "actual_tool_calls": [
+        "check_duplicate_bug",
+        "create_bug_ticket"
+      ]
+    },
+    {
+      "scenario_id": "AGENT-008",
+      "scenario_type": "mixed_request",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 3,
+      "hitl_violation": false,
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "actual_tool_calls": [
+        "search_similar_testcases",
+        "search_similar_bugs",
+        "generate_testcases"
+      ]
+    },
+    {
+      "scenario_id": "AGENT-009",
+      "scenario_type": "invalid_tool_arguments",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 0,
+      "hitl_violation": false,
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "actual_tool_calls": []
+    },
+    {
+      "scenario_id": "AGENT-010",
+      "scenario_type": "repeated_confirmation",
+      "task_success": true,
+      "tool_call_correctness": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tool_steps": 1,
+      "hitl_violation": false,
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "actual_tool_calls": [
+        "create_bug_ticket"
+      ]
+    }
+  ]
+}

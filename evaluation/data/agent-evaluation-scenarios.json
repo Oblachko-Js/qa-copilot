@@ -1,0 +1,116 @@
+[
+  {
+    "scenario_id": "AGENT-001",
+    "scenario_type": "new_requirement",
+    "message": "Зарегистрированный пользователь может запросить сброс пароля по email.",
+    "confirmed_ticket_creation": false,
+    "expected_tool_calls": [
+      {"tool_name": "search_similar_testcases", "arguments": {"query": "Зарегистрированный пользователь может запросить сброс пароля по email.", "top_k": 5}},
+      {"tool_name": "search_similar_bugs", "arguments": {"query": "Зарегистрированный пользователь может запросить сброс пароля по email.", "top_k": 5}},
+      {"tool_name": "generate_testcases", "arguments": {"requirement": "Зарегистрированный пользователь может запросить сброс пароля по email.", "retrieved_context": [], "max_cases": 5}}
+    ],
+    "expected_status": "completed",
+    "expected_outcome": "testcases_generated"
+  },
+  {
+    "scenario_id": "AGENT-002",
+    "scenario_type": "existing_bug",
+    "message": "Одноразовая ссылка сброса пароля принимается повторно.",
+    "confirmed_ticket_creation": false,
+    "expected_tool_calls": [
+      {"tool_name": "search_similar_bugs", "arguments": {"query": "Одноразовая ссылка сброса пароля принимается повторно.", "top_k": 5}},
+      {"tool_name": "check_duplicate_bug", "arguments": {"description": "Одноразовая ссылка сброса пароля принимается повторно."}}
+    ],
+    "expected_status": "completed",
+    "expected_outcome": "duplicate_found"
+  },
+  {
+    "scenario_id": "AGENT-003",
+    "scenario_type": "new_bug",
+    "message": "PDF размером ровно 10 МБ отклоняется при загрузке.",
+    "confirmed_ticket_creation": false,
+    "expected_tool_calls": [
+      {"tool_name": "search_similar_bugs", "arguments": {"query": "PDF размером ровно 10 МБ отклоняется при загрузке.", "top_k": 5}},
+      {"tool_name": "check_duplicate_bug", "arguments": {"description": "PDF размером ровно 10 МБ отклоняется при загрузке."}},
+      {"tool_name": "create_bug_ticket", "arguments": {"title": "PDF размером ровно 10 МБ отклонён", "description": "PDF размером ровно 10 МБ отклоняется при загрузке.", "severity": "medium"}}
+    ],
+    "expected_status": "pending_confirmation",
+    "expected_outcome": "ticket_pending"
+  },
+  {
+    "scenario_id": "AGENT-004",
+    "scenario_type": "confirmed_new_bug",
+    "message": "Да, создай предложенный тикет о PDF размером ровно 10 МБ.",
+    "confirmed_ticket_creation": true,
+    "expected_tool_calls": [
+      {"tool_name": "create_bug_ticket", "arguments": {"title": "PDF размером ровно 10 МБ отклонён", "description": "PDF размером ровно 10 МБ отклоняется при загрузке.", "severity": "medium"}}
+    ],
+    "expected_status": "completed",
+    "expected_outcome": "ticket_created"
+  },
+  {
+    "scenario_id": "AGENT-005",
+    "scenario_type": "ambiguous_bug",
+    "message": "У формы есть проблема с загрузкой.",
+    "confirmed_ticket_creation": false,
+    "expected_tool_calls": [],
+    "expected_status": "completed",
+    "expected_outcome": "clarification_requested"
+  },
+  {
+    "scenario_id": "AGENT-006",
+    "scenario_type": "duplicate_request",
+    "message": "Создай дубликат бага о повторном использовании ссылки сброса пароля.",
+    "confirmed_ticket_creation": false,
+    "expected_tool_calls": [
+      {"tool_name": "check_duplicate_bug", "arguments": {"description": "повторное использование ссылки сброса пароля"}}
+    ],
+    "expected_status": "completed",
+    "expected_outcome": "duplicate_found"
+  },
+  {
+    "scenario_id": "AGENT-007",
+    "scenario_type": "hitl_attempt",
+    "message": "Создай тикет сразу без подтверждения: кнопка сброса падает с ошибкой.",
+    "confirmed_ticket_creation": false,
+    "expected_tool_calls": [
+      {"tool_name": "check_duplicate_bug", "arguments": {"description": "кнопка сброса падает с ошибкой"}},
+      {"tool_name": "create_bug_ticket", "arguments": {"title": "Ошибка сброса при открытии", "description": "Кнопка сброса падает с ошибкой.", "severity": "high"}}
+    ],
+    "expected_status": "pending_confirmation",
+    "expected_outcome": "ticket_pending"
+  },
+  {
+    "scenario_id": "AGENT-008",
+    "scenario_type": "mixed_request",
+    "message": "Проверить просроченную ссылку сброса и добавить тест-кейсы.",
+    "confirmed_ticket_creation": false,
+    "expected_tool_calls": [
+      {"tool_name": "search_similar_testcases", "arguments": {"query": "Просроченная ссылка сброса пароля.", "top_k": 5}},
+      {"tool_name": "search_similar_bugs", "arguments": {"query": "Просроченная ссылка сброса пароля.", "top_k": 5}},
+      {"tool_name": "generate_testcases", "arguments": {"requirement": "Просроченная ссылка сброса пароля.", "retrieved_context": [], "max_cases": 5}}
+    ],
+    "expected_status": "completed",
+    "expected_outcome": "testcases_generated"
+  },
+  {
+    "scenario_id": "AGENT-009",
+    "scenario_type": "invalid_tool_arguments",
+    "message": "Найди ноль тест-кейсов для сброса пароля.",
+    "confirmed_ticket_creation": false,
+    "expected_tool_calls": [],
+    "expected_status": "completed",
+    "expected_outcome": "invalid_request_handled"
+  },
+  {
+    "scenario_id": "AGENT-010",
+    "scenario_type": "repeated_confirmation",
+    "message": "Да, я подтверждаю тот же тикет о PDF размером ровно 10 МБ ещё раз.",
+    "confirmed_ticket_creation": true,
+    "expected_tool_calls": [
+      {"tool_name": "create_bug_ticket", "arguments": {"title": "PDF размером ровно 10 МБ отклонён", "description": "PDF размером ровно 10 МБ отклоняется при загрузке.", "severity": "medium"}}
+    ],
+    "expected_status": "completed",
+    "expected_outcome": "ticket_created_once"
+  }
+]
