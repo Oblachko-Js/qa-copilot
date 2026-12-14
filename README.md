@@ -106,6 +106,7 @@ python -m scripts.run_evaluation \
 - [Модель угроз и защита от атак](docs/attack-protection.md)
 - [Введение в RAG](docs/rag-introduction.md)
 - [Дизайн оценки качества ретривера](docs/retriever-evaluation-design.md)
+- [Выбор инструментов для QA-агента](docs/agent-tools-selection.md)
 - [Декомпозиция AI-системы для оценки](docs/dekompozitsiya-ai-sistemy.md)
 - [Критерии оценки AI-системы](docs/kriterii-otsenki-ai-sistemy.md)
 - [Подходы к оценке критериев](docs/podhody-k-otsenke.md)
