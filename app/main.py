@@ -8,6 +8,8 @@ from fastapi import FastAPI, HTTPException
 from openai import OpenAI, OpenAIError
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from app.agent import AgentRequest, AgentResponse, run_agent
+from app.agent_tools import AgentToolRegistry
 from app.retriever import RetrievedDocument, get_retriever
 
 
@@ -229,4 +231,20 @@ def generate_testcases(payload: GenerateRequest) -> TestCaseList:
         raise HTTPException(
             status_code=502,
             detail=f"Не удалось сгенерировать тест-кейсы: {exc}",
+        ) from exc
+
+
+@app.post(
+    "/agent/run",
+    summary="Запустить QA-агента",
+    description="Выполняет агентский цикл с инструментами поиска, генерации и трекера.",
+)
+def run_qa_agent(payload: AgentRequest) -> AgentResponse:
+    try:
+        client = get_llm_client()
+        return run_agent(payload, client, AgentToolRegistry())
+    except RuntimeError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Агент недоступен: {exc}",
         ) from exc
